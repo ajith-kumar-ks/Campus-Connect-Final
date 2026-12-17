@@ -1,0 +1,29 @@
+services:
+  backend:
+    build:
+     context: .
+     dockerfile: backend/Dockerfile
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: sqlite:////app/data/campusconnect.db
+    volumes:
+      - campusconnect-data:/app/data
+    restart:
+      unless-stopped
+
+
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    ports:
+      - "3000:80"  
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+volumes:
+  campusconnect-data:
+    name: campusconnect-data
